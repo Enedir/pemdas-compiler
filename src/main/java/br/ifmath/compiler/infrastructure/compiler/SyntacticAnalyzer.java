@@ -60,7 +60,7 @@ public class SyntacticAnalyzer implements ISyntacticAnalyzer {
                 try {
                     stack.pushAll(production);
                 } catch (StackAddNullItemException ex) {
-                    ex.printStackTrace();
+                    throw new IllegalStateException("Derivação nula para " + nonTerminal + " com o token " + token, ex);
                 }
             }
         }
