@@ -14,13 +14,16 @@ import br.ifmath.compiler.infrastructure.util.StringUtil;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Instâncias não são thread-safe: crie uma por análise.
+ */
 public class PolynomialAddAndSubExpertSystem implements IExpertSystem {
 
-    private static PolynomialAddAndSubRuleShiftSign shiftSign;
+    private final PolynomialAddAndSubRuleShiftSign shiftSign;
 
-    private static PolynomialRuleGroupSimilarTerms groupTerms;
+    private final PolynomialRuleGroupSimilarTerms groupTerms;
 
-    private static PolynomialRuleSortSimilarTerms sortTerms;
+    private final PolynomialRuleSortSimilarTerms sortTerms;
 
     public PolynomialAddAndSubExpertSystem() {
         shiftSign = new PolynomialAddAndSubRuleShiftSign();

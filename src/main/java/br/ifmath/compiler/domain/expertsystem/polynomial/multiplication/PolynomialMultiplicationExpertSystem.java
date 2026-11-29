@@ -14,16 +14,19 @@ import br.ifmath.compiler.infrastructure.util.StringUtil;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Instâncias não são thread-safe: crie uma por análise.
+ */
 public class PolynomialMultiplicationExpertSystem implements IExpertSystem {
 
 
-    private static PolynomialRuleSortSimilarTerms sortTerms;
+    private final PolynomialRuleSortSimilarTerms sortTerms;
 
-    private static PolynomialMultiplicationRuleDistributive distributive;
+    private final PolynomialMultiplicationRuleDistributive distributive;
 
-    private static PolynomialMultiplicationRuleMultiplication multiplication;
+    private final PolynomialMultiplicationRuleMultiplication multiplication;
 
-    private static PolynomialRuleGroupSimilarTerms groupTerms;
+    private final PolynomialRuleGroupSimilarTerms groupTerms;
 
     public PolynomialMultiplicationExpertSystem() {
         sortTerms = new PolynomialRuleSortSimilarTerms();

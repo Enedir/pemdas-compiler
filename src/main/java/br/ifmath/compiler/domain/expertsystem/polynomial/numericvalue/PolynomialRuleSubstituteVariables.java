@@ -22,6 +22,10 @@ public class PolynomialRuleSubstituteVariables implements IRule {
 
     }
 
+    public void clear() {
+        this.userInput.clear();
+    }
+
     public void Add(Monomial variable) {
         this.userInput.add(new Monomial(variable.getLiteral(), variable.getCoefficient()));
     }
