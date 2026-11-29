@@ -6,11 +6,10 @@ import br.ifmath.compiler.domain.expertsystem.*;
 import br.ifmath.compiler.domain.expertsystem.linearequation.LinearEquationExpertSystem;
 import br.ifmath.compiler.domain.grammar.nonterminal.UnrecognizedStructureException;
 import br.ifmath.compiler.infrastructure.compiler.UnrecognizedLexemeException;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.hamcrest.CoreMatchers.instanceOf;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LinearEquationRuleIsolateAndSumTermsTest {
 
@@ -19,7 +18,7 @@ public class LinearEquationRuleIsolateAndSumTermsTest {
     private String isolateAndSumExplicationExpected;
     private String finalResultExplicationExpected;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         compiler = new Compiler();
         expertSystem = new LinearEquationExpertSystem();
@@ -149,7 +148,7 @@ public class LinearEquationRuleIsolateAndSumTermsTest {
             fail();
         } catch (Exception e) {
             // Assert
-            assertThat(e, instanceOf(InvalidAlgebraicExpressionException.class));
+            assertInstanceOf(InvalidAlgebraicExpressionException.class, e);
         }
     }
 
@@ -164,7 +163,7 @@ public class LinearEquationRuleIsolateAndSumTermsTest {
             fail();
         } catch (Exception e) {
             // Assert
-            assertThat(e, instanceOf(InvalidAlgebraicExpressionException.class));
+            assertInstanceOf(InvalidAlgebraicExpressionException.class, e);
         }
     }
 
@@ -179,7 +178,7 @@ public class LinearEquationRuleIsolateAndSumTermsTest {
             fail();
         } catch (Exception e) {
             // Assert
-            assertThat(e, instanceOf(InvalidAlgebraicExpressionException.class));
+            assertInstanceOf(InvalidAlgebraicExpressionException.class, e);
         }
     }
 }

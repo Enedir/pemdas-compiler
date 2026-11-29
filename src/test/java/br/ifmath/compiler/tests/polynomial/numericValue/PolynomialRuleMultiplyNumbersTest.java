@@ -8,14 +8,14 @@ import br.ifmath.compiler.domain.expertsystem.IExpertSystem;
 import br.ifmath.compiler.domain.expertsystem.Step;
 import br.ifmath.compiler.domain.expertsystem.polynomial.classes.Monomial;
 import br.ifmath.compiler.domain.expertsystem.polynomial.numericvalue.PolynomialNumericValueExpertSystem;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class PolynomialRuleMultiplyNumbersTest {
 
@@ -27,7 +27,7 @@ public class PolynomialRuleMultiplyNumbersTest {
     private List<Monomial> userInput = new ArrayList<>();
 
 
-    @Before
+    @BeforeEach
     public void setUp() {
         compiler = new Compiler();
         expertSystem = new PolynomialNumericValueExpertSystem();

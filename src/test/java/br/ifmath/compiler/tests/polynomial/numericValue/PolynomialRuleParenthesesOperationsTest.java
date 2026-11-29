@@ -8,15 +8,15 @@ import br.ifmath.compiler.domain.expertsystem.IExpertSystem;
 import br.ifmath.compiler.domain.expertsystem.Step;
 import br.ifmath.compiler.domain.expertsystem.polynomial.classes.Monomial;
 import br.ifmath.compiler.domain.expertsystem.polynomial.numericvalue.PolynomialNumericValueExpertSystem;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class PolynomialRuleParenthesesOperationsTest {
     private ICompiler compiler;
@@ -31,7 +31,7 @@ public class PolynomialRuleParenthesesOperationsTest {
     private List<Monomial> userInput = new ArrayList<>();
 
 
-    @Before
+    @BeforeEach
     public void setUp() {
         compiler = new Compiler();
         expertSystem = new PolynomialNumericValueExpertSystem();
@@ -154,7 +154,7 @@ public class PolynomialRuleParenthesesOperationsTest {
     }
 
     @Test()
-    @Ignore()
+    @Disabled
     public void multiple_operations_in_multiple_parentheses_scenery_one_with_success() {
         //Arrange
         String expression = "(y + 3 * (2 - 7 + (a - 770))) + (z * (6 - (2 ^ 2)))";

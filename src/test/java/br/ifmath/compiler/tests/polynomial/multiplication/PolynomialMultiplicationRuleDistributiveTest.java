@@ -7,11 +7,11 @@ import br.ifmath.compiler.domain.expertsystem.IAnswer;
 import br.ifmath.compiler.domain.expertsystem.IExpertSystem;
 import br.ifmath.compiler.domain.expertsystem.Step;
 import br.ifmath.compiler.domain.expertsystem.polynomial.multiplication.PolynomialMultiplicationExpertSystem;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class PolynomialMultiplicationRuleDistributiveTest {
     private ICompiler compiler;
@@ -22,7 +22,7 @@ public class PolynomialMultiplicationRuleDistributiveTest {
     private String stepFourResultExpected;
     private String stepFiveResultExpected;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         compiler = new Compiler();
         expertSystem = new PolynomialMultiplicationExpertSystem();

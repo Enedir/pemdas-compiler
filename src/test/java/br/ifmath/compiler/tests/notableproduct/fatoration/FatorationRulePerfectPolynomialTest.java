@@ -7,10 +7,10 @@ import br.ifmath.compiler.domain.expertsystem.IAnswer;
 import br.ifmath.compiler.domain.expertsystem.IExpertSystem;
 import br.ifmath.compiler.domain.expertsystem.Step;
 import br.ifmath.compiler.domain.expertsystem.notableproduct.fatoration.FatorationExpertSystem;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FatorationRulePerfectPolynomialTest {
     private ICompiler compiler;
@@ -21,7 +21,7 @@ public class FatorationRulePerfectPolynomialTest {
     private String stepThreeResult3PlusExpected;
     private String stepThreeResult3MinusExpected;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         compiler = new Compiler();
         expertSystem = new FatorationExpertSystem();

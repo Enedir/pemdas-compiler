@@ -4,11 +4,10 @@ import br.ifmath.compiler.application.Compiler;
 import br.ifmath.compiler.application.ICompiler;
 import br.ifmath.compiler.domain.expertsystem.*;
 import br.ifmath.compiler.domain.expertsystem.linearequation.LinearEquationExpertSystem;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.hamcrest.CoreMatchers.instanceOf;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LinearEquationRuleNegativeVariableTest {
 
@@ -17,7 +16,7 @@ public class LinearEquationRuleNegativeVariableTest {
     private String negativeVariableExplicationExpected;
     private String finalResultExplicationExpected;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         compiler = new Compiler();
         expertSystem = new LinearEquationExpertSystem();

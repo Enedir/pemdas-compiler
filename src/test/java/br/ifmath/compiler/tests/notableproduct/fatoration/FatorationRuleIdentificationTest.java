@@ -4,10 +4,10 @@ import br.ifmath.compiler.application.Compiler;
 import br.ifmath.compiler.application.ICompiler;
 import br.ifmath.compiler.domain.expertsystem.*;
 import br.ifmath.compiler.domain.expertsystem.notableproduct.fatoration.FatorationExpertSystem;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FatorationRuleIdentificationTest {
     private ICompiler compiler;
@@ -31,7 +31,7 @@ public class FatorationRuleIdentificationTest {
     private String stepThreeResult6Expected;
 
 
-    @Before
+    @BeforeEach
     public void setUp() {
         compiler = new Compiler();
         expertSystem = new FatorationExpertSystem();

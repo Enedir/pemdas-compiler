@@ -1,10 +1,10 @@
 package br.ifmath.compiler.tests.notableproduct.fatoration;
 
-import org.junit.runner.RunWith;
-import org.junit.runners.Suite;
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
 
-@RunWith(Suite.class)
-@Suite.SuiteClasses({
+@Suite
+@SelectClasses({
         FatorationRuleCommonFactorTest.class,
         FatorationRuleDifferenceOfTwoSquaresTest.class,
         FatorationRuleGroupmentTest.class,
