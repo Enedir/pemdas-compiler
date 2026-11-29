@@ -59,15 +59,8 @@ public class Compiler implements ICompiler {
             stack.push(new Success());
             stack.push(this.e);
         } catch (StackAddNullItemException ex) {
-            ex.printStackTrace();
+            throw new IllegalStateException("Falha ao inicializar a pilha sintática", ex);
         }
-    }
-
-    private void printThreeAddressCode(ThreeAddressCode threeAddressCode) {
-        System.out.println("E.param1 = " + threeAddressCode.getLeft());
-        System.out.println("E.comparison = " + threeAddressCode.getComparison());
-        System.out.println("E.param2 = " + threeAddressCode.getRight());
-        System.out.println(threeAddressCode.toString());
     }
 
     @Override
