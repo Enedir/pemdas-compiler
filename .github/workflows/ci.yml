@@ -27,3 +27,19 @@ jobs:
 
       - name: Build e testes
         run: ./mvnw -B -ntp verify
+
+  release-dry-run:
+    name: Release dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # Gera sources e javadoc como no release.yml, mas sem assinar e sem publicar.
+      - name: Empacota com o perfil release (sem assinar)
+        run: ./mvnw -B -ntp -P release verify -Dgpg.skip

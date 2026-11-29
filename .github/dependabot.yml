@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # Plugins (pluginManagement) e dependências do pom.xml.
+  # A versão do Maven em .mvn/wrapper/maven-wrapper.properties não é coberta:
+  # atualize com ./mvnw wrapper:wrapper -Dmaven=<versão>.
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      maven-plugins:
+        patterns:
+          - "org.apache.maven.plugins:*"
+          - "org.codehaus.mojo:*"
+          - "org.sonatype.central:*"
+      junit:
+        patterns:
+          - "org.junit*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
