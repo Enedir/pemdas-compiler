@@ -14,12 +14,15 @@ import br.ifmath.compiler.infrastructure.util.StringUtil;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Instâncias não são thread-safe: crie uma por análise.
+ */
 public class PolynomialNumericValueExpertSystem implements IExpertSystem {
-    private static PolynomialRuleSubstituteVariables substituteVariable;
-    private static PolynomialRuleSumNumbers sumNumbers;
-    private static PolynomialRuleMultiplyNumbers multiplyNumbers;
-    private static PolynomialRuleNumbersPotentiation powerNumbers;
-    private static PolynomialRuleParenthesesOperations parenOperations;
+    private final PolynomialRuleSubstituteVariables substituteVariable;
+    private final PolynomialRuleSumNumbers sumNumbers;
+    private final PolynomialRuleMultiplyNumbers multiplyNumbers;
+    private final PolynomialRuleNumbersPotentiation powerNumbers;
+    private final PolynomialRuleParenthesesOperations parenOperations;
 
     public PolynomialNumericValueExpertSystem() {
         substituteVariable = new PolynomialRuleSubstituteVariables();
@@ -104,6 +107,7 @@ public class PolynomialNumericValueExpertSystem implements IExpertSystem {
 
     @Override
     public void setVariables(List<Monomial> variables) {
+        substituteVariable.clear();
         for (Polynomial variable : variables) {
             substituteVariable.Add((Monomial) variable);
         }

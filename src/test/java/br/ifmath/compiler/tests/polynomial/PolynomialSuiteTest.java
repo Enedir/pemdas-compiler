@@ -25,7 +25,8 @@ import org.junit.runners.Suite;
         PolynomialMultiplicationRuleDistributiveTest.class,
         PolynomialMultiplicationRuleGroupSimilarTermsTest.class,
         PolynomialMultiplicationRuleMultiplicationTest.class,
-        PolynomialMultiplicationRuleSortSimilarTermsTest.class
+        PolynomialMultiplicationRuleSortSimilarTermsTest.class,
+        PolynomialConcurrencyTest.class
 })
 
 public class PolynomialSuiteTest {
