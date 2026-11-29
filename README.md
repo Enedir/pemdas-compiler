@@ -40,7 +40,7 @@ Gradle:
 implementation 'io.github.enedir:pemdas-compiler:1.1.0'
 ```
 
-Requires Java 8 or newer.
+Requires Java 17 or newer.
 
 ### Example
 
@@ -66,7 +66,7 @@ Invalid input throws `UnrecognizedLexemeException`, `UnrecognizedStructureExcept
 
 ## Building
 
-You only need a JDK (8 or newer). The Maven Wrapper downloads the right Maven version.
+You only need a JDK (17 or newer). The Maven Wrapper downloads the right Maven version.
 
 ```bash
 ./mvnw verify      # compile and run the tests
