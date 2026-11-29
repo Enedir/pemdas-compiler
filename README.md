@@ -1,7 +1,7 @@
 # PEMDAS Compiler
 
 [![CI](https://github.com/Enedir/pemdas-compiler/actions/workflows/ci.yml/badge.svg)](https://github.com/Enedir/pemdas-compiler/actions/workflows/ci.yml)
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.enedir26/pemdas-compiler)](https://central.sonatype.com/artifact/io.github.enedir26/pemdas-compiler)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.enedir/pemdas-compiler)](https://central.sonatype.com/artifact/io.github.enedir/pemdas-compiler)
 
 A math expression compiler that solves school algebra problems **step by step**. For each step it returns the expression in plain notation and in LaTeX, plus a short explanation in Portuguese. It is the engine behind IFMath.
 
@@ -28,7 +28,7 @@ Maven:
 
 ```xml
 <dependency>
-    <groupId>io.github.enedir26</groupId>
+    <groupId>io.github.enedir</groupId>
     <artifactId>pemdas-compiler</artifactId>
     <version>1.1.0</version>
 </dependency>
@@ -37,12 +37,10 @@ Maven:
 Gradle:
 
 ```groovy
-implementation 'io.github.enedir26:pemdas-compiler:1.1.0'
+implementation 'io.github.enedir:pemdas-compiler:1.1.0'
 ```
 
 Requires Java 8 or newer.
-
-> **Coordinates changed in 1.1.0.** Version 1.0 was published as `io.github.enedir:pemdas-compiler`, which will not get new releases. From 1.1.0 on, use `io.github.enedir26:pemdas-compiler`. The Java packages (`br.ifmath.compiler...`) did not change, so updating the dependency is enough.
 
 ### Example
 
