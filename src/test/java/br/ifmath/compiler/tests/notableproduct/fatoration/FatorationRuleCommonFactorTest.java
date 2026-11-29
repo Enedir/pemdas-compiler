@@ -7,11 +7,10 @@ import br.ifmath.compiler.domain.expertsystem.IAnswer;
 import br.ifmath.compiler.domain.expertsystem.IExpertSystem;
 import br.ifmath.compiler.domain.expertsystem.Step;
 import br.ifmath.compiler.domain.expertsystem.notableproduct.fatoration.FatorationExpertSystem;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.hamcrest.CoreMatchers.instanceOf;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class FatorationRuleCommonFactorTest {
     private ICompiler compiler;
@@ -20,7 +19,7 @@ public class FatorationRuleCommonFactorTest {
     private String stepTwoResult1Expected;
 
 
-    @Before
+    @BeforeEach
     public void setUp() {
         compiler = new Compiler();
         expertSystem = new FatorationExpertSystem();

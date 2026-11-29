@@ -6,11 +6,10 @@ import br.ifmath.compiler.domain.expertsystem.*;
 import br.ifmath.compiler.domain.expertsystem.linearequation.LinearEquationExpertSystem;
 import br.ifmath.compiler.domain.grammar.nonterminal.UnrecognizedStructureException;
 import br.ifmath.compiler.infrastructure.compiler.UnrecognizedLexemeException;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.hamcrest.CoreMatchers.instanceOf;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * CASOS DE ERRO
@@ -20,7 +19,7 @@ public class InvalidStructureErrorCaseTest {
     private ICompiler compiler;
     private IExpertSystem expertSystem;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         compiler = new Compiler();
         expertSystem = new LinearEquationExpertSystem();
@@ -36,7 +35,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 
@@ -50,7 +49,7 @@ public class InvalidStructureErrorCaseTest {
            compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 
@@ -64,7 +63,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 
@@ -78,7 +77,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(InvalidAlgebraicExpressionException.class));
+            assertInstanceOf(InvalidAlgebraicExpressionException.class, e);
         }
     }
 
@@ -92,7 +91,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 
@@ -106,7 +105,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 
@@ -120,7 +119,7 @@ public class InvalidStructureErrorCaseTest {
             IAnswer answer = compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 
@@ -134,7 +133,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 
@@ -148,7 +147,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 
@@ -162,7 +161,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedLexemeException.class));
+            assertInstanceOf(UnrecognizedLexemeException.class, e);
         }
     }
 
@@ -176,7 +175,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedLexemeException.class));
+            assertInstanceOf(UnrecognizedLexemeException.class, e);
         }
     }
 
@@ -192,7 +191,7 @@ public class InvalidStructureErrorCaseTest {
              compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 
@@ -206,7 +205,7 @@ public class InvalidStructureErrorCaseTest {
             compiler.analyse(expertSystem, AnswerType.BEST, expression);
             fail();
         } catch (Exception e) {
-            assertThat(e, instanceOf(UnrecognizedStructureException.class));
+            assertInstanceOf(UnrecognizedStructureException.class, e);
         }
     }
 }

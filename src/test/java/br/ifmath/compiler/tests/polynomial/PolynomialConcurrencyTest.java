@@ -8,7 +8,8 @@ import br.ifmath.compiler.domain.expertsystem.polynomial.addandsub.PolynomialAdd
 import br.ifmath.compiler.domain.expertsystem.polynomial.classes.Monomial;
 import br.ifmath.compiler.domain.expertsystem.polynomial.multiplication.PolynomialMultiplicationExpertSystem;
 import br.ifmath.compiler.domain.expertsystem.polynomial.numericvalue.PolynomialNumericValueExpertSystem;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -20,7 +21,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Garante que análises simultâneas, cada uma com seu próprio {@link Compiler} e sistema especialista
@@ -56,7 +57,8 @@ public class PolynomialConcurrencyTest {
         return sb.toString();
     }
 
-    @Test(timeout = 60_000)
+    @Test
+    @Timeout(60)
     public void concurrent_analyses_match_sequential_results() throws Exception {
         final List<String> names = Arrays.asList(
                 "addAndSub (x + 2x) - (7 - 2)",
@@ -108,9 +110,9 @@ public class PolynomialConcurrencyTest {
         } finally {
             executor.shutdown();
         }
-        assertTrue("execução concorrente não terminou", executor.awaitTermination(30, TimeUnit.SECONDS));
+        assertTrue(executor.awaitTermination(30, TimeUnit.SECONDS), "execução concorrente não terminou");
 
-        assertTrue(failures.size() + " de " + TASKS + " análises falharam. Primeira:\n" + failures.peek(),
-                failures.isEmpty());
+        assertTrue(failures.isEmpty(),
+                () -> failures.size() + " de " + TASKS + " análises falharam. Primeira:\n" + failures.peek());
     }
 }

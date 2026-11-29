@@ -1,15 +1,14 @@
 package br.ifmath.compiler.tests;
 
-import br.ifmath.compiler.domain.expertsystem.notableproduct.notableproducts.NotableProductsRuleSum;
 import br.ifmath.compiler.tests.linearequation.LinearEquationSuiteTest;
 import br.ifmath.compiler.tests.notableproduct.fatoration.FatorationSuiteTest;
 import br.ifmath.compiler.tests.notableproduct.notableproducts.NotableProductsSuiteTest;
 import br.ifmath.compiler.tests.polynomial.PolynomialSuiteTest;
-import org.junit.runner.RunWith;
-import org.junit.runners.Suite;
+import org.junit.platform.suite.api.SelectClasses;
+import org.junit.platform.suite.api.Suite;
 
-@RunWith(Suite.class)
-@Suite.SuiteClasses({
+@Suite
+@SelectClasses({
         InvalidStructureErrorCaseTest.class,
         LinearEquationSuiteTest.class,
         PolynomialSuiteTest.class,
